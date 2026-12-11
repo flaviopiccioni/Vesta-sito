@@ -41,6 +41,29 @@
     pagina: 'pagina_di_provenienza', page: 'pagina_di_provenienza'
   };
 
+  // Provenienza della visita: il sito da cui è arrivato il visitatore (Google, ChatGPT, Instagram...)
+  // e gli eventuali parametri utm, presi alla prima pagina vista nella sessione.
+  // Serve a sapere da quale canale arrivano i contatti anche quando non si accettano i cookie di HubSpot.
+  function provenienza() {
+    var salvata = '';
+    try { salvata = sessionStorage.getItem('vesta_provenienza') || ''; } catch (x) {}
+    if (salvata) return salvata;
+    var origine = 'diretto';
+    try {
+      var r = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '';
+      if (r && r !== location.hostname.replace(/^www\./, '')) origine = r;
+    } catch (x) {}
+    var utm = [];
+    var q = new URLSearchParams(location.search);
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+      if (q.get(k)) utm.push(k + '=' + q.get(k));
+    });
+    var valore = (origine + (utm.length ? ' | ' + utm.join(' ') : '')).slice(0, 250);
+    try { sessionStorage.setItem('vesta_provenienza', valore); } catch (x) {}
+    return valore;
+  }
+  provenienza(); // registra la provenienza già alla prima pagina
+
   function cookie(n) {
     var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)');
     return m ? decodeURIComponent(m[1]) : '';
@@ -68,6 +91,7 @@
     fields.push({ objectTypeId: '0-1', name: 'origine_lead', value: 'Form sito' });
     var luogo = LOCALITA[location.pathname.split('/')[2] || ''];
     if (luogo) fields.push({ objectTypeId: '0-1', name: 'localita', value: luogo });
+    fields.push({ objectTypeId: '0-1', name: 'provenienza_visita', value: provenienza() });
 
     var context = { pageUri: location.href, pageName: document.title };
     var hutk = cookie('hubspotutk');
