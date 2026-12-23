@@ -306,3 +306,6 @@ details.qa .body{padding:0 20px 18px!important;font-size:15px}
 .case-sec .pc-slide .apt-feat .aptimg {min-height: 320px;}
 .case-sec .pc-btn {top: 160px;}
 @media (max-width:760px){.case-sec .pc-slide .apt-feat .aptimg {min-height: 0;} .case-sec .pc-btn {top: 30%;}}
+
+.qa .btn--light{border-color:#2A7971;color:#2A7971;margin-top:14px}
+.qa .btn--light:hover{background:#2A7971;color:#fff}
