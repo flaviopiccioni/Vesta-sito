@@ -26,6 +26,7 @@ Sul sito lavorano due persone (Flavio e Federico). Rispondi sempre in italiano.
 - Tutti gli URL interni, canonical, og:url, hreflang, sitemap e llms.txt usano lo SLASH FINALE (es. /it/milano/).
 - Tre hreflang per pagina (it-IT, en, x-default), reciproci; il selettore `<a class="lang">` punta all'hreflang dell'altra lingua.
 - Ogni pagina ha `<meta property="og:site_name" content="Vesta">` subito dopo `og:type`: senza, Google mostra "Vesta Domus" come nome del sito. Nel footer la partita IVA si scrive "P.IVA" (EN "VAT no.").
+- Accessibilità e agenti AI (dal 28/12/2026): ogni pagina ha il contenuto tra `<main>` (dopo la nav) e `</main>` (prima del footer); nei moduli ogni `<label>` ha `for` uguale all'`id` del campo (`f-<name>`); `robots.txt` nomina i bot AI consentiti.
 - Tabella adempimenti (`.gtable`) delle pagine località: sotto i 640 px diventa a schede con l'etichetta "Chi lo gestisce:" / "Who handles it:" (CSS nella pagina). Nelle pagine nuove copiare anche questa regola.
 - Ogni modifica trasversale a più pagine va fatta con uno script, poi verificata su tutte le pagine coinvolte.
 - `tools/` (script di verifica) sta nel repo ma è bloccata online da `_redirects`.
