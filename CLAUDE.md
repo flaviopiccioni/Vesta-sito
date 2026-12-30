@@ -20,9 +20,9 @@ Sul sito lavorano due persone (Flavio e Federico). Rispondi sempre in italiano.
 - Pagina Servizi: /it/servizi/ e /en/services/ (slug EN diverso), linkata dal footer di tutte le pagine ("I servizi" / "Services") e dalle pagine località. Si rigenera con `docs/seo/servizi/build-servizi-it.py` e `build-servizi-en.py`.
 - Nella radice: `sitemap.xml`, `robots.txt`, `llms.txt`, `_redirects` (deve restare in radice: contiene il 301 di /referral-materiali verso /it/), cartella `og/`, script `self-host-immagini.py`.
 - La root vestadomus.it è solo un redirect verso /it/: non arricchirla.
-- 20 coppie IT/EN. Slug IT: team, milano, lago-di-como, lombardia, cervinia, valtournenche, courmayeur, valle-d-aosta, cortina, liguria, sardegna, stintino, porto-san-paolo, teulada, sicilia, marzamemi, palermo, privacy, cookie-policy, più la home /it/.
+- 21 coppie IT/EN. Slug IT: team, milano, lago-di-como, bellagio, lombardia, cervinia, valtournenche, courmayeur, valle-d-aosta, cortina, liguria, sardegna, stintino, porto-san-paolo, teulada, sicilia, marzamemi, palermo, privacy, cookie-policy, più la home /it/.
 - Slug EN diversi: lake-como, lombardy, aosta-valley, sardinia, sicily. Gli altri sono uguali (anche /en/milano/).
-- Hub regionali: Lombardia (Milano, Lago di Como), Valle d'Aosta (Cervinia, Valtournenche, Courmayeur), Sardegna (Stintino, Porto San Paolo, Teulada), Sicilia (Marzamemi, Palermo), Liguria (hub senza pagine figlie, slug /it/liguria/ e /en/liguria/). Cortina non ha hub.
+- Hub regionali: Lombardia (Milano, Lago di Como, con Bellagio sotto Lago di Como), Valle d'Aosta (Cervinia, Valtournenche, Courmayeur), Sardegna (Stintino, Porto San Paolo, Teulada), Sicilia (Marzamemi, Palermo), Liguria (hub senza pagine figlie, slug /it/liguria/ e /en/liguria/). Cortina non ha hub.
 - Tutti gli URL interni, canonical, og:url, hreflang, sitemap e llms.txt usano lo SLASH FINALE (es. /it/milano/).
 - Tre hreflang per pagina (it-IT, en, x-default), reciproci; il selettore `<a class="lang">` punta all'hreflang dell'altra lingua.
 - Ogni pagina ha `<meta property="og:site_name" content="Vesta">` subito dopo `og:type`: senza, Google mostra "Vesta Domus" come nome del sito. Nel footer la partita IVA si scrive "P.IVA" (EN "VAT no.").
